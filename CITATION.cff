@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "failure-drill: Validate monitoring controls by deliberately breaking a working system"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/MdNurHasanMamun/failure-drill"
+authors:
+  - family-names: "Mamun"
+    given-names: "Md Nur Hasan"
+keywords:
+  - validation
+  - fault-injection
+  - monitoring
+  - manufacturing
+  - nist-ai-rmf
