@@ -1,0 +1,36 @@
+# Validation protocol for the toolkit's own controls (requires kpi-guard, feed-check, and drift-sentinel installed).
+# Acceptance thresholds are written here BEFORE the run; the report records this file's SHA-256.
+name: toolkit-controls-v0.1
+seed: 20261201
+trials: 20
+batches: 30
+warmup: 10
+inject_window: [13, 22]
+tests:
+  - id: FEED-STALE
+    control: feed-check FEED-01/FEED-06 (freshness and stuck values)
+    failure: stale_feed
+    detector: feed_check.drill:detect_stale
+    detector_params: {timestamp_column: timestamp, max_age_hours: 6}
+    acceptance: {min_detection_rate: 0.95, max_false_alarm_rate: 0.01, max_median_batches_to_detect: 0}
+  - id: KPI-CHANGE
+    control: kpi-guard KPI-06 (site KPI shift)
+    failure: kpi_change
+    failure_params: {plant: plant_b, factor: 1.4}
+    detector: kpi_guard.drill:detect_kpi_shift
+    detector_params: {z: 4.0}
+    acceptance: {min_detection_rate: 0.9, max_false_alarm_rate: 0.02, max_median_batches_to_detect: 1}
+  - id: INPUT-DRIFT
+    control: drift-sentinel DRIFT-01 (PSI on inputs)
+    failure: input_drift
+    failure_params: {column: vibration_rms, shift_sd: 1.0, plant: plant_b}
+    detector: drift_sentinel.drill:detect_drift
+    detector_params: {features: [vibration_rms, temperature_c, load_pct], psi_fail: 0.25, group_by: plant}
+    acceptance: {min_detection_rate: 0.9, max_false_alarm_rate: 0.02, max_median_batches_to_detect: 1}
+  - id: MODEL-DEGRADE
+    control: drift-sentinel PERF-01 (error vs baseline)
+    failure: model_degradation
+    failure_params: {bias: 0.15, noise_sd: 0.15}
+    detector: drift_sentinel.drill:detect_degradation
+    detector_params: {prediction: predicted_wear, target: actual_wear, suspend_pct: 50}
+    acceptance: {min_detection_rate: 0.9, max_false_alarm_rate: 0.02, max_median_batches_to_detect: 1}

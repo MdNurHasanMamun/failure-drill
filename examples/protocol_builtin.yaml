@@ -1,0 +1,36 @@
+# Validation protocol using failure-drill's simple reference detectors (runs with failure-drill alone).
+# Acceptance thresholds are written here BEFORE the run; the report records this file's SHA-256.
+name: reference-detectors-v0.1
+seed: 20261201
+trials: 20
+batches: 30
+warmup: 10
+inject_window: [13, 22]
+tests:
+  - id: REF-STALE
+    control: Feed freshness (max age)
+    failure: stale_feed
+    detector: failure_drill.builtin:max_age
+    detector_params: {max_age_hours: 6}
+    acceptance: {min_detection_rate: 0.95, max_false_alarm_rate: 0.01, max_median_batches_to_detect: 0}
+  - id: REF-KPI
+    control: KPI ratio shift by site
+    failure: kpi_change
+    failure_params: {plant: plant_b, factor: 1.4}
+    detector: failure_drill.builtin:ratio_shift
+    detector_params: {z: 4.0}
+    acceptance: {min_detection_rate: 0.9, max_false_alarm_rate: 0.02, max_median_batches_to_detect: 1}
+  - id: REF-DRIFT
+    control: Input mean shift
+    failure: input_drift
+    failure_params: {column: vibration_rms, shift_sd: 1.0, plant: plant_b}
+    detector: failure_drill.builtin:mean_shift
+    detector_params: {column: vibration_rms, z: 4.0, group_by: plant}
+    acceptance: {min_detection_rate: 0.9, max_false_alarm_rate: 0.02, max_median_batches_to_detect: 1}
+  - id: REF-PERF
+    control: Model error increase
+    failure: model_degradation
+    failure_params: {bias: 0.15, noise_sd: 0.15}
+    detector: failure_drill.builtin:error_increase
+    detector_params: {pct: 50}
+    acceptance: {min_detection_rate: 0.9, max_false_alarm_rate: 0.02, max_median_batches_to_detect: 1}
