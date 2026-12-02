@@ -1,0 +1,786 @@
+{
+  "protocol": "toolkit-controls-v0.1",
+  "protocol_sha256": "bedbe9802025dd3cd28e5ab4a728d2906655e794e8a8785df3e7812e07847488",
+  "run_at": "2026-12-02T18:26:10+00:00",
+  "settings": {
+    "seed": 20261201,
+    "trials": 20,
+    "batches": 30,
+    "warmup": 10,
+    "inject_window": [
+      13,
+      22
+    ]
+  },
+  "tests": [
+    {
+      "id": "FEED-STALE",
+      "control": "feed-check FEED-01/FEED-06 (freshness and stuck values)",
+      "failure": "stale_feed",
+      "detector": "feed_check.drill:detect_stale",
+      "acceptance": {
+        "min_detection_rate": 0.95,
+        "max_false_alarm_rate": 0.01,
+        "max_median_batches_to_detect": 0
+      },
+      "verdict": "accepted",
+      "criteria_met": {
+        "detection_rate": true,
+        "false_alarm_rate": true,
+        "median_batches_to_detect": true
+      },
+      "detection_rate": 1.0,
+      "median_batches_to_detect": 0.0,
+      "max_batches_to_detect": 0,
+      "false_alarm_rate_per_batch": 0.0,
+      "misses": [],
+      "trials": [
+        {
+          "trial": 0,
+          "seed": 20261201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 1,
+          "seed": 20262201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 2,
+          "seed": 20263201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 3,
+          "seed": 20264201,
+          "inject_at": 14,
+          "first_alert": 14,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 4,
+          "seed": 20265201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 5,
+          "seed": 20266201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 6,
+          "seed": 20267201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 7,
+          "seed": 20268201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 8,
+          "seed": 20269201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 9,
+          "seed": 20270201,
+          "inject_at": 15,
+          "first_alert": 15,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 10,
+          "seed": 20271201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 11,
+          "seed": 20272201,
+          "inject_at": 16,
+          "first_alert": 16,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 12,
+          "seed": 20273201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 13,
+          "seed": 20274201,
+          "inject_at": 22,
+          "first_alert": 22,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 14,
+          "seed": 20275201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 15,
+          "seed": 20276201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 16,
+          "seed": 20277201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 17,
+          "seed": 20278201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 18,
+          "seed": 20279201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 19,
+          "seed": 20280201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        }
+      ]
+    },
+    {
+      "id": "KPI-CHANGE",
+      "control": "kpi-guard KPI-06 (site KPI shift)",
+      "failure": "kpi_change",
+      "detector": "kpi_guard.drill:detect_kpi_shift",
+      "acceptance": {
+        "min_detection_rate": 0.9,
+        "max_false_alarm_rate": 0.02,
+        "max_median_batches_to_detect": 1
+      },
+      "verdict": "rejected",
+      "criteria_met": {
+        "detection_rate": false,
+        "false_alarm_rate": true,
+        "median_batches_to_detect": true
+      },
+      "detection_rate": 0.8,
+      "median_batches_to_detect": 0.0,
+      "max_batches_to_detect": 3,
+      "false_alarm_rate_per_batch": 0.0125,
+      "misses": [
+        {
+          "trial": 8,
+          "seed": 20269201,
+          "inject_at": 21,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 13,
+          "seed": 20274201,
+          "inject_at": 22,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 14,
+          "seed": 20275201,
+          "inject_at": 21,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 18,
+          "seed": 20279201,
+          "inject_at": 21,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        }
+      ],
+      "trials": [
+        {
+          "trial": 0,
+          "seed": 20261201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 1,
+          "seed": 20262201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 1
+        },
+        {
+          "trial": 2,
+          "seed": 20263201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 3,
+          "seed": 20264201,
+          "inject_at": 14,
+          "first_alert": 14,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 4,
+          "seed": 20265201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 5,
+          "seed": 20266201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 6,
+          "seed": 20267201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 7,
+          "seed": 20268201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 8,
+          "seed": 20269201,
+          "inject_at": 21,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 9,
+          "seed": 20270201,
+          "inject_at": 15,
+          "first_alert": 17,
+          "batches_to_detect": 2,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 10,
+          "seed": 20271201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 11,
+          "seed": 20272201,
+          "inject_at": 16,
+          "first_alert": 18,
+          "batches_to_detect": 2,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 12,
+          "seed": 20273201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 13,
+          "seed": 20274201,
+          "inject_at": 22,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 14,
+          "seed": 20275201,
+          "inject_at": 21,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 15,
+          "seed": 20276201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 16,
+          "seed": 20277201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 17,
+          "seed": 20278201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 4
+        },
+        {
+          "trial": 18,
+          "seed": 20279201,
+          "inject_at": 21,
+          "first_alert": null,
+          "batches_to_detect": null,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 19,
+          "seed": 20280201,
+          "inject_at": 21,
+          "first_alert": 24,
+          "batches_to_detect": 3,
+          "alerts_before_injection": 0
+        }
+      ]
+    },
+    {
+      "id": "INPUT-DRIFT",
+      "control": "drift-sentinel DRIFT-01 (PSI on inputs)",
+      "failure": "input_drift",
+      "detector": "drift_sentinel.drill:detect_drift",
+      "acceptance": {
+        "min_detection_rate": 0.9,
+        "max_false_alarm_rate": 0.02,
+        "max_median_batches_to_detect": 1
+      },
+      "verdict": "accepted",
+      "criteria_met": {
+        "detection_rate": true,
+        "false_alarm_rate": true,
+        "median_batches_to_detect": true
+      },
+      "detection_rate": 1.0,
+      "median_batches_to_detect": 0.0,
+      "max_batches_to_detect": 1,
+      "false_alarm_rate_per_batch": 0.01,
+      "misses": [],
+      "trials": [
+        {
+          "trial": 0,
+          "seed": 20261201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 1,
+          "seed": 20262201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 2,
+          "seed": 20263201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 3,
+          "seed": 20264201,
+          "inject_at": 14,
+          "first_alert": 14,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 4,
+          "seed": 20265201,
+          "inject_at": 21,
+          "first_alert": 22,
+          "batches_to_detect": 1,
+          "alerts_before_injection": 1
+        },
+        {
+          "trial": 5,
+          "seed": 20266201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 1
+        },
+        {
+          "trial": 6,
+          "seed": 20267201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 7,
+          "seed": 20268201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 8,
+          "seed": 20269201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 9,
+          "seed": 20270201,
+          "inject_at": 15,
+          "first_alert": 15,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 10,
+          "seed": 20271201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 11,
+          "seed": 20272201,
+          "inject_at": 16,
+          "first_alert": 16,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 12,
+          "seed": 20273201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 13,
+          "seed": 20274201,
+          "inject_at": 22,
+          "first_alert": 22,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 14,
+          "seed": 20275201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 15,
+          "seed": 20276201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 16,
+          "seed": 20277201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 17,
+          "seed": 20278201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 18,
+          "seed": 20279201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 19,
+          "seed": 20280201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        }
+      ]
+    },
+    {
+      "id": "MODEL-DEGRADE",
+      "control": "drift-sentinel PERF-01 (error vs baseline)",
+      "failure": "model_degradation",
+      "detector": "drift_sentinel.drill:detect_degradation",
+      "acceptance": {
+        "min_detection_rate": 0.9,
+        "max_false_alarm_rate": 0.02,
+        "max_median_batches_to_detect": 1
+      },
+      "verdict": "accepted",
+      "criteria_met": {
+        "detection_rate": true,
+        "false_alarm_rate": true,
+        "median_batches_to_detect": true
+      },
+      "detection_rate": 1.0,
+      "median_batches_to_detect": 0.0,
+      "max_batches_to_detect": 0,
+      "false_alarm_rate_per_batch": 0.0,
+      "misses": [],
+      "trials": [
+        {
+          "trial": 0,
+          "seed": 20261201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 1,
+          "seed": 20262201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 2,
+          "seed": 20263201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 3,
+          "seed": 20264201,
+          "inject_at": 14,
+          "first_alert": 14,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 4,
+          "seed": 20265201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 5,
+          "seed": 20266201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 6,
+          "seed": 20267201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 7,
+          "seed": 20268201,
+          "inject_at": 19,
+          "first_alert": 19,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 8,
+          "seed": 20269201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 9,
+          "seed": 20270201,
+          "inject_at": 15,
+          "first_alert": 15,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 10,
+          "seed": 20271201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 11,
+          "seed": 20272201,
+          "inject_at": 16,
+          "first_alert": 16,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 12,
+          "seed": 20273201,
+          "inject_at": 18,
+          "first_alert": 18,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 13,
+          "seed": 20274201,
+          "inject_at": 22,
+          "first_alert": 22,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 14,
+          "seed": 20275201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 15,
+          "seed": 20276201,
+          "inject_at": 13,
+          "first_alert": 13,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 16,
+          "seed": 20277201,
+          "inject_at": 17,
+          "first_alert": 17,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 17,
+          "seed": 20278201,
+          "inject_at": 20,
+          "first_alert": 20,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 18,
+          "seed": 20279201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        },
+        {
+          "trial": 19,
+          "seed": 20280201,
+          "inject_at": 21,
+          "first_alert": 21,
+          "batches_to_detect": 0,
+          "alerts_before_injection": 0
+        }
+      ]
+    }
+  ]
+}
